@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Details</title>
+    <!-- استدعاء أيقونات FontAwesome لأزرار النسخ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding-bottom: 24px;
+        }
+
+        /* الهيدر العلوي */
+        .header {
+            text-align: center;
+            padding: 20px 10px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .logo-placeholder {
+            width: 70px;
+            height: 40px;
+            background-color: #4a4a4a;
+            color: #fff;
+            border-radius: 20px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .domain-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111;
+        }
+
+        /* قسم تفاصيل الحساب العلوية */
+        .account-meta {
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            color: #555;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        .badge-purple {
+            background-color: #4c2a75;
+        }
+
+        .badge-gray {
+            background-color: #6c757d;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* الحاوية الداخلية للبيانات */
+        .details-card {
+            background-color: #fcfcfc;
+            border: 1px solid #f0f0f0;
+            border-radius: 8px;
+            margin: 0 16px;
+            padding: 20px 16px;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 14px;
+            margin-top: 10px;
+        }
+
+        /* صندوق البيانات الداخلي المتصل */
+        .data-box {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            position: relative;
+        }
+
+        .data-row:not(:last-child) {
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .data-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .data-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .data-value {
+            font-size: 14px;
+            color: #666;
+            word-break: break-all;
+        }
+
+        /* زر النسخ */
+        .copy-btn {
+            background-color: #4c2a75;
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .copy-btn:hover {
+            background-color: #3b205c;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- الهيدر العلوي -->
+    <div class="header">
+        <div class="logo-placeholder">aboashik</div>
+        <div class="domain-name">id-mega.com</div>
+    </div>
+
+    <!-- تفاصيل الحساب -->
+    <div class="account-meta">
+        <div class="meta-row">
+            <span>Account Number:</span>
+            <span class="badge badge-purple">53860</span>
+        </div>
+        <div class="meta-row">
+            <span>Purchase Date:</span>
+            <span class="badge badge-purple">2026-03-16</span>
+        </div>
+        <div class="meta-row">
+            <span>Account Guarantee:</span>
+            <span class="badge badge-gray"><i class="far fa-clock"></i> Guarantee expired</span>
+        </div>
+    </div>
+
+    <!-- بطاقة البيانات الرئيسية -->
+    <div class="details-card">
+        
+        <!-- قسم Apple ID -->
+        <div class="section-title">Apple ID:</div>
+        <div class="data-box">
+            <div class="data-row">
+                <div class="data-content">
+                    <span class="data-label">Email:</span>
+                    <span class="data-value" id="email">mahm.1999.mahm.1999@icloud.com</span>
+                </div>
+                <button class="copy-btn" onclick="copyText('email')"><i class="far fa-copy"></i></button>
+            </div>
+            
+            <div class="data-row">
+                <div class="data-content">
+                    <span class="data-label">Password:</span>
+                    <span class="data-value" id="password">Aa12341234</span>
+                </div>
+                <button class="copy-btn" onclick="copyText('password')"><i class="far fa-copy"></i></button>
+            </div>
+
+            <!-- تم استبدال تاريخ الميلاد بحقل رقم الهاتف هنا بناءً على طلبك -->
+            <div class="data-row">
+                <div class="data-content">
+                    <span class="data-label">Phone Number:</span>
+                    <span class="data-value" id="phone"> +212679193684 </span>
+                </div>
+                <button class="copy-btn" onclick="copyText('phone')"><i class="far fa-copy"></i></button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- كود جافا سكريبت لتفعيل ميزة النسخ عند الضغط على الأزرار -->
+<script>
+function copyText(elementId) {
+    const textToCopy = document.getElementById(elementId).innerText;
+    navigator.clipboard.writeText(textToCopy).then(() => {
+        alert('تم نسخ: ' + textToCopy);
+    }).catch(err => {
+        console.error('فشل النسخ: ', err);
+    });
+}
+</script>
+
+</body>
+</html>
